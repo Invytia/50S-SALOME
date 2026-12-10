@@ -2,19 +2,22 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#F5D3D9">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <title>50 Años - Salomé Soto Jiménez</title>
 <link href="https://fonts.googleapis.com/css2?family=Allura&family=Playfair+Display:wght@900&family=Cinzel:wght@400;500;600&family=Pinyon+Script&family=Montserrat:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
 :root{--rose:#F8E1E4;--rose2:#F2C9D0;--gold:#B8935A;--gold-l:#E3C98F;--ink:#4A3B3F;--muted:#7A666B;--dark:#2B1F23;--ease:cubic-bezier(.25,1,.5,1);--foil:linear-gradient(110deg,#9C7A44 20%,#F6E7B8 40%,#B8935A 50%,#F6E7B8 60%,#9C7A44 80%)}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{width:100%;font-family:'Montserrat',sans-serif;background:var(--rose);color:var(--ink);overflow-x:hidden;scroll-behavior:smooth}
+html,body{width:100%;font-family:'Montserrat',sans-serif;background:var(--rose);color:var(--ink);}body{overflow-x:clip}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* Textura de papel (sobre todo el sitio) */
-body::before{content:'';position:fixed;inset:0;z-index:1400;pointer-events:none;mix-blend-mode:multiply;opacity:.55;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .62 0 0 0 0 .52 0 0 0 0 .46 0 0 0 .38 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23a)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .8 0 0 0 0 .66 0 0 0 0 .55 0 0 0 .3 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E")}
+body::before{content:'';position:fixed;inset:0;z-index:1400;pointer-events:none;opacity:.3;transform:translateZ(0);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .62 0 0 0 0 .52 0 0 0 0 .46 0 0 0 .38 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23a)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .8 0 0 0 0 .66 0 0 0 0 .55 0 0 0 .3 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E")}
 .foil{display:inline-block;padding:.12em .22em;background:var(--foil);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 6s linear infinite}
 @keyframes sh{from{background-position:150% 0}to{background-position:-100% 0}}
 /* Música */
-.music{position:fixed;bottom:28px;right:28px;width:50px;height:50px;border-radius:50%;border:none;background:var(--gold);display:flex;justify-content:center;align-items:center;box-shadow:0 10px 25px rgba(184,147,90,.45);z-index:2000;cursor:pointer;opacity:0;visibility:hidden;transition:all .6s var(--ease)}
+.music{position:fixed;bottom:max(28px,env(safe-area-inset-bottom));right:max(28px,env(safe-area-inset-right));width:50px;height:50px;border-radius:50%;border:none;background:var(--gold);display:flex;justify-content:center;align-items:center;box-shadow:0 10px 25px rgba(184,147,90,.45);z-index:2000;cursor:pointer;opacity:0;visibility:hidden;transition:all .6s var(--ease)}
 body.on .music{opacity:1;visibility:visible}
 .music svg{width:18px;height:18px;fill:#fff}
 /* Sobre */
@@ -41,8 +44,8 @@ body.on .music{opacity:1;visibility:visible}
 /* Main */
 #main{display:none;flex-direction:column;align-items:center;opacity:0;animation:fi 2s forwards .3s}
 body.on #main{display:flex}@keyframes fi{to{opacity:1}}
-.a{opacity:0;filter:blur(6px);transition:all 1.3s var(--ease);position:relative;z-index:2;transform:translateY(40px)}
-.a.z{transform:scale(.9)}.a.v{opacity:1;transform:none;filter:none}
+.a{opacity:0;transition:opacity 1.2s var(--ease),transform 1.2s var(--ease);position:relative;z-index:2;transform:translateY(30px)}
+.a.z{transform:scale(.9)}.a.v{opacity:1;transform:none}
 .d1{transition-delay:.1s}.d2{transition-delay:.28s}.d3{transition-delay:.45s}
 section{width:100%;padding:105px 22px;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;overflow:hidden}
 section::after{content:'';position:absolute;inset:12px;border:1px solid rgba(184,147,90,.4);pointer-events:none;z-index:1;box-shadow:inset 0 0 0 5px transparent,inset 0 0 0 6px rgba(184,147,90,.18)}
@@ -125,8 +128,8 @@ section::after{content:'';position:absolute;inset:12px;border:1px solid rgba(184
 .nop::after{content:'';position:absolute;left:50%;top:-6px;width:2px;height:58px;background:#fff;transform:rotate(45deg)}
 /* Form */
 .fg{width:100%;max-width:400px;margin:0 auto 18px;position:relative;z-index:2}
-.il{width:100%;padding:16px 0;background:transparent;border:none;border-bottom:1px solid rgba(184,147,90,.5);color:var(--ink);font:400 15px 'Montserrat';outline:none;text-align:center;transition:.4s}
-.il:focus{border-bottom-color:var(--gold);letter-spacing:.5px}
+.il{width:100%;padding:16px 0;background:transparent;border:none;border-bottom:1px solid rgba(184,147,90,.5);color:var(--ink);font:400 16px 'Montserrat';outline:none;text-align:center;transition:border-color .4s}
+.il:focus{border-bottom-color:var(--gold)}
 textarea.il{resize:vertical;min-height:90px}select.il{appearance:none;text-align-last:center;cursor:pointer}
 /* Pase */
 .pass{width:100%;max-width:360px;margin:26px auto;background:linear-gradient(160deg,#fff,#FDF3F5);padding:46px 24px 40px;position:relative;border-radius:6px;box-shadow:0 18px 45px rgba(184,147,90,.35);border:1.5px solid var(--gold);overflow:hidden}
@@ -206,6 +209,30 @@ section::after{inset:14px;border:1px solid rgba(166,124,59,.55);box-shadow:inset
 
 /* Pie */
 footer{background:#F4D3D9;color:var(--gold);border-top:1px solid rgba(166,124,59,.5)}
+
+/* ===== ESTABILIDAD MÓVIL (sin saltos ni reflujos) ===== */
+#main{width:100%}
+iframe{max-width:100%;display:block}
+.hs{min-height:100vh;min-height:100svh}
+.stage svg{aspect-ratio:600/440}
+.id,.it,.bs,.hq{overflow-wrap:break-word;max-width:100%}
+.gd::before{animation:none;opacity:.5}
+.ci{backdrop-filter:none;-webkit-backdrop-filter:none}
+
+/* Texto dorado: estático (ligero); solo .foil se anima */
+.tl,.it,.id,.ts,.sc,.m3 b,.cn,.th,.sur,.pn,.hfam .amp,.cm{animation:none;background-size:100% 100%}
+.foil{animation:sh 7s linear infinite;background-size:250% 100%}
+
+/* Cuenta atrás: 4 columnas fijas, nunca se parte en dos renglones */
+.cdw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%;max-width:340px;margin:10px auto;flex-wrap:nowrap}
+.ci{min-width:0;padding:14px 2px 12px;text-align:center}
+.cn{font-size:clamp(22px,7.2vw,30px);padding:0;line-height:1.1;white-space:nowrap;font-variant-numeric:lining-nums tabular-nums;min-height:1.1em}
+.cl{font-size:clamp(8px,2.3vw,9px);letter-spacing:1.5px;white-space:nowrap}
+
+/* Nombres de los hijos: tamaño fluido */
+.hfam .sc{font-size:clamp(26px,8.6vw,40px);padding:.1em 0;max-width:100%}
+.m3{max-width:min(400px,100%)}
+@media(max-width:380px){section{padding-left:16px;padding-right:16px}.map{height:260px}.btn{padding:16px 24px;letter-spacing:2px}}
 </style>
 </head>
 <body>
@@ -389,14 +416,14 @@ let on=false;const bg=$('bg');
 function tog(p){on=p;$('ip').style.display=p?'none':'block';$('ia').style.display=p?'block':'none'}
 function tm(){on?bg.pause():bg.play();tog(!on)}
 function burst(x,y){for(let i=0;i<34;i++){const b=document.createElement('div');b.className='bst';b.style.left=x+'px';b.style.top=y+'px';document.body.appendChild(b);const a=Math.random()*6.28,d=80+Math.random()*190;b.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d+60}px) scale(0)`,opacity:0}],{duration:1100+Math.random()*700,easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish=()=>b.remove()}}
-function oe(e){document.querySelector('.ew').classList.add('open');burst(e.clientX,e.clientY);setTimeout(()=>{$('env').classList.add('out');document.body.classList.add('on');bg.play().then(()=>tog(true)).catch(()=>tog(false));watch()},1100)}
+function oe(e){const w=document.querySelector('.ew');if(w.classList.contains('open'))return;w.classList.add('open');burst(e.clientX,e.clientY);bg.play().then(()=>tog(true)).catch(()=>tog(false));const fr=Promise.race([document.fonts?document.fonts.ready:Promise.resolve(),new Promise(r=>setTimeout(r,2500))]);setTimeout(()=>fr.then(()=>{$('env').classList.add('out');document.body.classList.add('on');watch();setTimeout(()=>{$('env').style.display='none'},1400)}),1100)}
 function watch(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('v');io.unobserve(e.target)}}),{threshold:.15});document.querySelectorAll('.a').forEach(e=>io.observe(e))}
-(function(){const c=$('sp');for(let i=0;i<26;i++){const s=document.createElement('div');const p=i%3===0;s.className='fs '+(p?'s2':'s1');s.style.left=Math.random()*100+'vw';const z=(p?10:6)+Math.random()*12;s.style.width=s.style.height=z+'px';const d=10+Math.random()*12;s.style.animationDuration=d+'s';s.style.animationDelay=Math.random()*d+'s';c.appendChild(s)}})();
+(function(){const c=$('sp');const N=innerWidth<600?12:26;for(let i=0;i<N;i++){const s=document.createElement('div');const p=i%3===0;s.className='fs '+(p?'s2':'s1');s.style.left=Math.random()*100+'vw';const z=(p?10:6)+Math.random()*12;s.style.width=s.style.height=z+'px';const d=10+Math.random()*12;s.style.animationDuration=d+'s';s.style.animationDelay=Math.random()*d+'s';c.appendChild(s)}})();
 (function(){let h='';['D','L','M','M','J','V','S'].forEach(d=>h+=`<div class="ch">${d}</div>`);h+='<div></div>'.repeat(4);for(let i=1;i<=31;i++)h+=`<div class="cd${i===24?' act':''}">${i}</div>`;$('cg').innerHTML=h})();
 (function(){const t=new Date(TARGET).getTime(),p=n=>String(n).padStart(2,'0');function u(){let d=t-Date.now();if(d<0)d=0;$('cd').textContent=p(Math.floor(d/864e5));$('ch').textContent=p(Math.floor(d%864e5/36e5));$('cm').textContent=p(Math.floor(d%36e5/6e4));$('cs').textContent=p(Math.floor(d%6e4/1e3))}u();setInterval(u,1000)})();
 /* Pases ?p=n */
 const q=new URLSearchParams(location.search);
-let pases=parseInt(q.get('p'))||parseInt(q.get('pases'))||0;
+let pases=Math.min(parseInt(q.get('p')||q.get('pases'))||0,99);
 if(pases>0){$('pases').style.display='block';$('tn').textContent=pases}else pases=10;
 $('rs').addEventListener('change',e=>{const g=$('rg');if(e.target.value==='yes'){g.style.display='block';let h='<option value="" disabled selected>¿Cuántas personas asisten?</option>';for(let i=1;i<=pases;i++)h+=`<option value="${i}">${i} persona${i>1?'s':''}</option>`;g.innerHTML=h}else{g.style.display='none';g.value=''}});
 function save(data){if(SCRIPT_URL.startsWith('http'))return fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)}).catch(()=>{});return Promise.resolve()}
