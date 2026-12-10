@@ -145,6 +145,67 @@ textarea.il{resize:vertical;min-height:90px}select.il{appearance:none;text-align
 .bst{position:fixed;width:9px;height:9px;border-radius:50%;background:var(--gold-l);z-index:1600;pointer-events:none;box-shadow:0 0 8px var(--gold)}
 footer{width:100%;padding:36px 20px 80px;text-align:center;background:var(--dark);font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--gold-l)}
 @media(max-width:400px){.env-title{font-size:62px}.id{font-size:27px}.big50{font-size:96px}.hfam .sc{font-size:34px}}
+
+/* ===== INTERIOR ROSA + DORADO PREMIUM ===== */
+:root{
+  --gold:#A67C3B;
+  --gold-l:#C9A15A;
+  --goldtxt:linear-gradient(110deg,#8F6A30 15%,#D9B672 38%,#F3E1AE 50%,#D9B672 62%,#8F6A30 85%);
+}
+
+/* Fondos: todo rosa, con ritmo suave entre secciones */
+.hs{background:radial-gradient(ellipse at 50% 35%,#FFF1F3,transparent 65%),linear-gradient(180deg,#F6D3DA,#F8E1E4)}
+.gd{background:radial-gradient(circle at 50% 0%,#FFF0F2,transparent 65%),#F4D3D9;color:var(--ink)}
+.pk{background:radial-gradient(circle at 15% 10%,#FFF3F5,transparent 55%),#F8E1E4}
+.wh{background:radial-gradient(circle at 90% 90%,#FFF6F7,transparent 55%),#FBE9EC}
+.gd::before{opacity:.5;background-image:radial-gradient(1.5px 1.5px at 20px 30px,#D9B672,transparent),radial-gradient(1px 1px at 120px 80px,#fff,transparent),radial-gradient(2px 2px at 220px 40px,#C9A15A,transparent),radial-gradient(1px 1px at 300px 150px,#fff,transparent)}
+.hs::before{opacity:.45}
+
+/* Marco interior más fino y elegante */
+section::after{inset:14px;border:1px solid rgba(166,124,59,.55);box-shadow:inset 0 0 0 5px transparent,inset 0 0 0 6px rgba(166,124,59,.25)}
+
+/* Letras doradas con efecto foil */
+.tl,.it,.id,.ts,.sc,.m3 b,.cn,.th,.sur,.pn,.hfam .amp,.cm{
+  background:var(--goldtxt);background-size:250% 100%;
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent !important;
+  animation:sh 7s linear infinite;padding:.1em .2em;
+}
+.gd .tl,.gd .it,.gd .id,.gd .ts,.gd .sc{color:transparent !important}
+.hfam .it{opacity:.85}
+.hfam .sc{color:transparent !important}
+
+/* Textos corridos en dorado profundo (legibles sobre rosa) */
+.bs,.gd .bs,.hq{color:#8A6A38 !important}
+.gd p.bs[style*="C9B8BC"]{color:#8A6A38 !important}
+.gd span[style*="gold-l"]{color:#8A6A38 !important}
+.m3 span{color:#A67C3B}
+.m3,.m3>div{border-color:rgba(166,124,59,.5)}
+
+/* Portada: el "50" en rosa palo con filo dorado */
+.t50{fill:#EDC7CF;stroke:#C9A15A;stroke-width:1.2;paint-order:stroke}
+.tnm{filter:drop-shadow(0 4px 10px rgba(166,124,59,.35))}
+#fg stop:nth-child(1){stop-color:#8A6A38}
+#fg stop:nth-child(2){stop-color:#D9B672}
+#fg stop:nth-child(3){stop-color:#A67C3B}
+#fg stop:nth-child(4){stop-color:#E6C98A}
+.swp{filter:drop-shadow(0 0 3px rgba(166,124,59,.4))}
+
+/* Íconos y cuenta atrás */
+.gd .ico{stroke:var(--gold) !important}
+.ci{background:rgba(255,255,255,.55);border:1px solid rgba(166,124,59,.55);box-shadow:0 6px 16px rgba(166,124,59,.15)}
+.cl{color:var(--gold)}
+.cal{box-shadow:0 14px 34px rgba(166,124,59,.25)}
+
+/* Botones dorados premium */
+.btn,.gd .btn{background:linear-gradient(135deg,#B8935A,#E3C98F 50%,#B8935A);color:#fff;text-shadow:0 1px 2px rgba(90,60,20,.35);box-shadow:0 10px 24px rgba(166,124,59,.4)}
+
+/* Swatches y pase */
+.sw{box-shadow:0 6px 14px rgba(120,80,40,.3)}
+.pass{border-color:var(--gold);box-shadow:0 18px 45px rgba(166,124,59,.3)}
+
+/* Pie */
+footer{background:#F4D3D9;color:var(--gold);border-top:1px solid rgba(166,124,59,.5)}
 </style>
 </head>
 <body>
